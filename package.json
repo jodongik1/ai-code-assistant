@@ -1,0 +1,50 @@
+{
+  "name": "ai-code-assistant",
+  "displayName": "AI Code Assistant",
+  "description": "Qwen2.5-Coder-7B-Instruct-4bit 모델 AI 코드 어시스턴트 확장 프로그램입니다.",
+  "version": "1.0.0",
+  "publisher": "dongik",
+  "engines": {
+    "vscode": "^1.108.0"
+  },
+  "categories": [
+    "AI"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+  "viewsContainers": {
+    "activitybar": [
+      {
+        "id": "ai-code-assistant-sidebar", 
+        "title": "AI Code Assistant",
+        "icon": "$(sparkle)" 
+      }
+    ]
+  },
+  "views": {
+    "ai-code-assistant-sidebar": [
+      {
+        "icon": "$(sparkle)",
+        "name": "ai-code-assistant",
+        "type": "webview",
+        "id": "ai-code-assistant-view",
+        "title": "AI Code Assistant"
+      }
+    ]
+  }
+},
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.108.0",
+    "@types/node": "20.x",
+    "typescript": "^5.3.3",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.56.0"
+  }
+}
